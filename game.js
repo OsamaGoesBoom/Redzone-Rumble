@@ -111,3 +111,26 @@ function update() {
 function saveStats() {
     localStorage.setItem('redzone_rumble_save', JSON.stringify(gameData));
 }
+/ 1. Listen for the Ctrl + Q keyboard combo
+this.input.keyboard.on('keydown-Q', (event) => {
+    if (event.ctrlKey) {
+        activateSuperThrow();
+    }
+});
+
+function activateSuperThrow() {
+    // Make something "cool" happen visually
+    qb.setTint(0xff0000); // Turn the QB red to show power is active
+    
+    // Set a flag or alert the player
+    console.log("SUPER THROW ACTIVATED");
+    
+    // You can also add a popup on the screen
+    let powerUpText = game.scene.scenes[0].add.text(450, 250, "POWER ACTIVE!", { 
+        fontSize: '64px', 
+        fill: '#ff0' 
+    }).setOrigin(0.5);
+    
+    // Make the text disappear after 1 second
+    setTimeout(() => { powerUpText.destroy(); }, 1000);
+}
