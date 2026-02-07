@@ -1,0 +1,23 @@
+In a way, yes—but you actually need to paste two separate scripts into two separate files on GitHub for the game to work properly.
+
+Think of it like a sandwich: the HTML is the bread that holds everything, and the JavaScript is the filling (the actual game logic).
+
+Here is exactly how to do it:
+1. The first file: index.html
+Go to your GitHub repo, create a file named index.html, and paste this:
+
+HTML
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Redzone Rumble</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.60.0/dist/phaser-arcade-physics.min.js"></script>
+    <style>
+        body { margin: 0; background: #1a1a1a; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <script src="game.js"></script>
+</body>
+</html>
